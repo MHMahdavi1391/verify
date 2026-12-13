@@ -171,7 +171,7 @@
         document.querySelectorAll('#langToggle button').forEach(function(btn) {
             btn.addEventListener('click', function() {
                 const selected = btn.getAttribute('data-lang');
-                if (selected === 'auto') { localStorage.removeItem('frame-language'); lang = browserLang; }
+                if (selected === 'auto') { localStorage.setItem('frame-language', 'auto'); lang = browserLang; }
                 else { lang = selected; localStorage.setItem('frame-language', lang); }
                 applyStaticI18n();
                 const id = getParam('id');
