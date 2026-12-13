@@ -11,7 +11,13 @@
   };
   let saved = '';
   try { saved = localStorage.getItem(KEY) || ''; } catch (_) {}
-  if (LANGS.includes(saved) || saved === 'auto') return;
+  let confirmed = false;
+  try { confirmed = localStorage.getItem('frame-language-confirmed') === '1'; } catch (_) {}
+  if (confirmed) return;
+  if (LANGS.includes(saved) || saved === 'auto') {
+    try { localStorage.setItem('frame-language-confirmed', '1'); } catch (_) {}
+    return;
+  }
 
   const browserLanguages = navigator.languages && navigator.languages.length
     ? navigator.languages
@@ -68,7 +74,7 @@
   root.querySelector('.frame-language-options p').textContent = words.choose;
 
   function choose(language) {
-    try { localStorage.setItem(KEY, language); } catch (_) {}
+    try { localStorage.setItem(KEY, language); localStorage.setItem('frame-language-confirmed', '1'); } catch (_) {}
     window.location.reload();
   }
   root.querySelector('.frame-language-yes').addEventListener('click', () => choose(detected));
