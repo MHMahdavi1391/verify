@@ -11,7 +11,7 @@
   };
   let saved = '';
   try { saved = localStorage.getItem(KEY) || ''; } catch (_) {}
-  if (LANGS.includes(saved)) return;
+  if (LANGS.includes(saved) || saved === 'auto') return;
 
   const browserLanguages = navigator.languages && navigator.languages.length
     ? navigator.languages
