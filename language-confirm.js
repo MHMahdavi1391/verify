@@ -46,10 +46,10 @@
     .frame-language-confirm{position:fixed;inset:auto 16px 20px;z-index:2147483000;display:flex;justify-content:center;pointer-events:none;font-family:inherit}
     .frame-language-card{width:min(440px,100%);padding:20px;border:1px solid rgba(132,111,190,.38);border-radius:22px;background:rgba(15,17,29,.94);color:#f5f5ff;box-shadow:0 20px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(24px) saturate(1.3);pointer-events:auto;text-align:start}
     .frame-language-kicker{font:700 10px/1.4 Inter,Arial,sans-serif;letter-spacing:2px;color:#75cbd5;margin-bottom:8px;direction:ltr}
-    .frame-language-card h2{font:700 17px/1.6 inherit;margin:0 0 5px;color:#fff}
+    .frame-language-card h2{font-family:inherit;font-size:17px;font-weight:700;line-height:1.6;margin:0 0 5px;color:#fff}
     .frame-language-detail,.frame-language-options p{font-size:13px;line-height:1.8;color:#b9bfd0;margin:0 0 13px}
     .frame-language-actions{display:flex;gap:9px;flex-wrap:wrap}
-    .frame-language-card button{font:600 13px/1.4 inherit;border-radius:12px;padding:10px 14px;cursor:pointer;min-height:42px}
+    .frame-language-card button{font-family:inherit;font-size:13px;font-weight:600;line-height:1.4;border-radius:12px;padding:10px 14px;cursor:pointer;min-height:42px}
     .frame-language-yes{border:0;background:linear-gradient(110deg,#652DA6,#5775B8,#43D2D4);color:#fff;flex:1}
     .frame-language-no{border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.06);color:#e8e8f0}
     .frame-language-options{margin-top:15px;padding-top:13px;border-top:1px solid rgba(255,255,255,.1)}
