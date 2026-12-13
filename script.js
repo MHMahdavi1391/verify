@@ -170,8 +170,9 @@
         startCountdown();
         document.querySelectorAll('#langToggle button').forEach(function(btn) {
             btn.addEventListener('click', function() {
-                lang = btn.getAttribute('data-lang');
-                localStorage.setItem('frame-language', lang);
+                const selected = btn.getAttribute('data-lang');
+                if (selected === 'auto') { localStorage.removeItem('frame-language'); lang = browserLang; }
+                else { lang = selected; localStorage.setItem('frame-language', lang); }
                 applyStaticI18n();
                 const id = getParam('id');
                 if (id && id.trim() !== '') verify(id.trim());
