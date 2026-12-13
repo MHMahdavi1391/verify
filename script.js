@@ -3,51 +3,15 @@
     'use strict';
 
     const I18N = {
-        fa: {
-            brand_sub: 'سیستم تأیید اصالت',
-            loading: 'در حال بررسی شناسه ...',
-            verified_by: 'تأیید شده توسط FRAME',
-            id_label: 'شناسه',
-            copy_id: 'کپی شناسه',
-            invalid_id_title: 'شناسه نامعتبر',
-            invalid_id_msg: 'لطفاً یک شناسه معتبر وارد کنید.',
-            db_error_title: 'پایگاه داده در دسترس نیست',
-            db_error_msg: 'امکان بارگذاری اطلاعات وجود ندارد. لطفاً بعداً تلاش کنید.',
-            no_id_title: 'شناسه یافت نشد',
-            no_id_msg: 'لطفاً از طریق لینک معتبر وارد شوید.',
-            error_default: 'خطا',
-            error_generic: 'مشکلی پیش آمده است.',
-            status_valid: 'VERIFIED',
-            status_expired: 'EXPIRED',
-            status_invalid: 'INVALID',
-            company_site: 'سایت شرکت',
-            countdown: 'ورود به سایت شرکت در {s} ثانیه',
-            redirecting: 'در حال انتقال به سایت شرکت...'
-        },
-        en: {
-            brand_sub: 'Authenticity verification system',
-            loading: 'Checking ID ...',
-            verified_by: 'Verified by FRAME',
-            id_label: 'ID',
-            copy_id: 'Copy ID',
-            invalid_id_title: 'Invalid ID',
-            invalid_id_msg: 'Please enter a valid ID.',
-            db_error_title: 'Database unavailable',
-            db_error_msg: 'Could not load data. Please try again later.',
-            no_id_title: 'ID not found',
-            no_id_msg: 'Please open this page via a valid link.',
-            error_default: 'Error',
-            error_generic: 'Something went wrong.',
-            status_valid: 'VERIFIED',
-            status_expired: 'EXPIRED',
-            status_invalid: 'INVALID',
-            company_site: 'Company site',
-            countdown: 'Enter company site in {s}s',
-            redirecting: 'Redirecting to company site...'
-        }
+        fa: {brand_sub:'سیستم تأیید اصالت',loading:'در حال بررسی شناسه…',verified_by:'تأیید شده توسط FRAME',id_label:'شناسه',copy_id:'کپی شناسه',invalid_id_title:'شناسه نامعتبر',invalid_id_msg:'لطفاً یک شناسه معتبر وارد کنید.',db_error_title:'پایگاه داده در دسترس نیست',db_error_msg:'امکان بارگذاری اطلاعات وجود ندارد. لطفاً بعداً تلاش کنید.',no_id_title:'شناسه یافت نشد',no_id_msg:'لطفاً از طریق لینک معتبر وارد شوید.',error_default:'خطا',error_generic:'مشکلی پیش آمده است.',status_valid:'VERIFIED',status_expired:'EXPIRED',status_invalid:'INVALID',company_site:'سایت شرکت',countdown:'ورود به سایت شرکت در {s} ثانیه',redirecting:'در حال انتقال به سایت شرکت…'},
+        en: {brand_sub:'Authenticity verification system',loading:'Checking ID…',verified_by:'Verified by FRAME',id_label:'ID',copy_id:'Copy ID',invalid_id_title:'Invalid ID',invalid_id_msg:'Please enter a valid ID.',db_error_title:'Database unavailable',db_error_msg:'Could not load data. Please try again later.',no_id_title:'ID not found',no_id_msg:'Please open this page using a valid link.',error_default:'Error',error_generic:'Something went wrong.',status_valid:'VERIFIED',status_expired:'EXPIRED',status_invalid:'INVALID',company_site:'Company website',countdown:'Opening company website in {s}s',redirecting:'Redirecting to the company website…'},
+        fr: {brand_sub:'Système de vérification d’authenticité',loading:'Vérification de l’identifiant…',verified_by:'Vérifié par FRAME',id_label:'Identifiant',copy_id:'Copier l’identifiant',invalid_id_title:'Identifiant invalide',invalid_id_msg:'Veuillez saisir un identifiant valide.',db_error_title:'Base de données indisponible',db_error_msg:'Impossible de charger les données. Réessayez plus tard.',no_id_title:'Identifiant introuvable',no_id_msg:'Veuillez ouvrir cette page avec un lien valide.',error_default:'Erreur',error_generic:'Une erreur est survenue.',status_valid:'VÉRIFIÉ',status_expired:'EXPIRÉ',status_invalid:'INVALIDE',company_site:'Site de l’entreprise',countdown:'Ouverture du site dans {s} s',redirecting:'Redirection vers le site…'},
+        ru: {brand_sub:'Система проверки подлинности',loading:'Проверка идентификатора…',verified_by:'Проверено FRAME',id_label:'Идентификатор',copy_id:'Копировать ID',invalid_id_title:'Неверный идентификатор',invalid_id_msg:'Введите корректный идентификатор.',db_error_title:'База данных недоступна',db_error_msg:'Не удалось загрузить данные. Попробуйте позже.',no_id_title:'Идентификатор не найден',no_id_msg:'Откройте страницу по действительной ссылке.',error_default:'Ошибка',error_generic:'Что-то пошло не так.',status_valid:'ПОДТВЕРЖДЁН',status_expired:'ИСТЁК',status_invalid:'НЕДЕЙСТВИТЕЛЕН',company_site:'Сайт компании',countdown:'Переход на сайт через {s} с',redirecting:'Переход на сайт компании…'}
     };
 
-    let lang = localStorage.getItem('ltc_lang') || 'fa';
+    const supported = ['fa','en','fr','ru'];
+    const browserLang = (navigator.languages || [navigator.language || 'en']).map(v => String(v).toLowerCase().split('-')[0]).find(v => supported.includes(v)) || 'en';
+    let lang = supported.includes(localStorage.getItem('frame-language')) ? localStorage.getItem('frame-language') : browserLang;
     function t(key) { return (I18N[lang] || I18N.fa)[key] || key; }
 
     function applyStaticI18n() {
@@ -183,7 +147,7 @@
 
     function startCountdown() {
         if (!companyBtn) return;
-        const TARGET = 'https://frame.iddns.ir/';
+        const TARGET = 'https://mhmahdavi1391.github.io/frame/';
         let seconds = 5;
         companyBtn.classList.add('counting');
         companyBtn.removeAttribute('href');
@@ -207,7 +171,7 @@
         document.querySelectorAll('#langToggle button').forEach(function(btn) {
             btn.addEventListener('click', function() {
                 lang = btn.getAttribute('data-lang');
-                localStorage.setItem('ltc_lang', lang);
+                localStorage.setItem('frame-language', lang);
                 applyStaticI18n();
                 const id = getParam('id');
                 if (id && id.trim() !== '') verify(id.trim());
