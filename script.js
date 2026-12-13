@@ -146,7 +146,7 @@
     }
 
     function startCountdown() {
-        if (!companyBtn) return;
+        if (!companyBtn || !localStorage.getItem('frame-language')) return;
         const TARGET = 'https://mhmahdavi1391.github.io/frame/';
         let seconds = 5;
         companyBtn.classList.add('counting');
